@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena. StudioAura — Curated Quiet Luxury & Capsule Fashion Lookbook</title>
+  <meta name="description" content="Arena. StudioAura is a curated quiet luxury fashion, capsule wardrobe, clean athleisure, and designer accessories lookbook by Sahil Ansari." />
+  <!-- STEP 2: Pinterest Verification Meta Tag yahan paste karenge -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F2EBE1;
+      --ink: #1C1714;
+      --muted: #6B5E55;
+      --accent: #8B5E3C;
+      --accent-dark: #694429;
+      --border: #E6DDD2;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Disclosure Bar */
+    .top-bar {
+      background: var(--ink);
+      color: #EFE6DC;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Region Toggle */
+    .region-switch {
+      display: inline-flex;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .region-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .region-btn.active {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.08;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFF;
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-outline:hover { background: var(--surface-warm); }
+
+    /* Filters */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      scrollbar-width: none;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(28, 23, 20, 0.08);
+    }
+
+    .card.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(139, 94, 60, 0.16);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, #EAE0D5 0%, #D9C9B8 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-placeholder {
+      padding: 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top left, #F6EFE6, #DFCFC0);
+      color: var(--ink);
+    }
+
+    .editorial-code {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .editorial-hook {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .editorial-price {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(28, 23, 20, 0.18);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(28, 23, 20, 0.84);
+      color: #FAF7F2;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card-hook {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .shop-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shop-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .shop-btn.main {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    .shop-btn.main:hover { background: var(--accent-dark); }
+
+    .shop-btn.alt {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .shop-btn.alt:hover { background: #E9DEC9; }
+
+    /* Info / Compliance Sections */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .info-card h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #D8CCC0;
+      padding: 44px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      color: #FAF7F2;
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    .footer-links a:hover { opacity: 1; text-decoration: underline; }
+
+    .footer-note {
+      font-size: 12px;
+      color: #AFA195;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    AI-Assisted Luxury Fashion Lookbook &bull; Curated by Sahil Ansari &bull; Contains Affiliate Links
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-name">ARENA. STUDIOAURA</span>
+        <span class="brand-sub">Quiet Luxury &amp; Capsule Style Edit</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#lookbook">Shop Looks</a>
+        <a href="#about">About Studio</a>
+        <a href="#disclosure">Disclosure</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <div class="region-switch" aria-label="Shopping Region">
+        <button class="region-btn" id="btn-global" onclick="setRegion('GLOBAL')">Global (USD)</button>
+        <button class="region-btn" id="btn-india" onclick="setRegion('INDIA')">India (INR)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Timeless &bull; Modest &bull; Elevated Everyday</span>
+    <h1>Quiet Luxury Wardrobe Edits, Curated for Modern Style</h1>
+    <p>
+      Welcome to <strong>Arena. StudioAura</strong> — a digital fashion lookbook pairing AI-styled editorial inspiration with verified luxury outerwear, fine jewelry, clean athleisure, and timeless designer accessories across global and Indian retailers.
+    </p>
+    <div class="hero-actions">
+      <a href="#lookbook" class="btn-primary">Explore Curated Looks</a>
+      <a href="https://www.pinterest.com/arenastudioaura/" target="_blank" rel="noopener" class="btn-outline">Follow on Pinterest</a>
+      <a href="https://www.instagram.com/astudioaura.co/" target="_blank" rel="noopener" class="btn-outline">Instagram</a>
+    </div>
+  </section>
+
+  <main id="lookbook" class="section">
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="info-grid">
+      <article id="about" class="info-card">
+        <h2>About Arena. StudioAura</h2>
+        <p>
+          <strong>Arena. StudioAura</strong> is an independent digital fashion curation studio founded and operated by <strong>Sahil Ansari</strong>. Our mission is to make refined, modest, quiet-luxury styling accessible through organized seasonal capsule boards.
+        </p>
+        <p>
+          <strong>AI Transparency:</strong> Visual lookbook concepts featuring our virtual muse <em>Arena</em> are created with AI-assisted styling tools to illustrate outfit pairings. Every linked product is independently researched and sourced from trusted, authentic retail partners.
+        </p>
+      </article>
+
+      <article id="disclosure" class="info-card">
+        <h2>Affiliate Disclosure</h2>
+        <p>
+          In compliance with FTC guidelines and international affiliate network policies, Arena. StudioAura participates in affiliate marketing programs including <strong>eBay Partner Network (EPN)</strong>, <strong>Impact.com</strong>, <strong>Amazon Associates</strong>, and curated Indian luxury retail partners.
+        </p>
+        <p>
+          When you click links on our lookbook or Pinterest boards and make a qualifying purchase, we may earn a commission at <strong>no additional cost to you</strong>. This supports our free editorial curation.
+        </p>
+      </article>
+
+      <article id="privacy" class="info-card">
+        <h2>Privacy Policy &amp; Contact</h2>
+        <p>
+          We respect your privacy. This static lookbook website does not collect personal passwords, payment details, or sensitive user records. Region detection runs locally in your browser to show relevant global or Indian retail links.
+        </p>
+        <p>
+          Third-party merchants (eBay, Amazon, Impact partner brands) may place tracking cookies when you click outbound shopping links. For brand collaborations or inquiries, reach out via Instagram <strong>@astudioaura.co</strong> or Pinterest <strong>@arenastudioaura</strong>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-wrap">
+      <div class="brand-name" style="color: #FAF7F2;">ARENA. STUDIOAURA</div>
+      <div class="footer-links">
+        <a href="#lookbook">Lookbook</a>
+        <a href="#about">About &amp; AI Policy</a>
+        <a href="#disclosure">Affiliate Disclosure</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="https://www.pinterest.com/arenastudioaura/" target="_blank" rel="noopener">Pinterest</a>
+        <a href="https://www.instagram.com/astudioaura.co/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="footer-note">
+        &copy; 2026 Arena. StudioAura &mdash; Operated by Sahil Ansari. All product names, trademarks, and brands are property of their respective owners. AI-assisted editorial lookbook featuring affiliate links.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_PRODUCTS = [
+      { Product_ID: "P01", Category: "Quiet Luxury Office", Product_Title: "Tailored Wool Double-Breasted Cream Blazer", Target_Network_Global: "Impact / Luxury Partner", Price_Tier_USD: "$140 - $280", Hook_Headline: "Old Money Office Uniform", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P02", Category: "Quiet Luxury Office", Product_Title: "Classic Belted Camel Trench Coat", Target_Network_Global: "eBay Authenticated / Impact", Price_Tier_USD: "$160 - $350", Hook_Headline: "Timeless Camel Trench Edit", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P03", Category: "Quiet Luxury Office", Product_Title: "High-Waist Pleated Wide-Leg Tailored Trousers", Target_Network_Global: "Impact / Amazon US", Price_Tier_USD: "$85 - $165", Hook_Headline: "Effortless Power Dressing", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P06", Category: "Evening & Date Chic", Product_Title: "Emerald Silk-Satin Draped Midi Dress", Target_Network_Global: "Impact / Luxury Partner", Price_Tier_USD: "$150 - $320", Hook_Headline: "Classy Dinner Date Look", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P07", Category: "Evening & Date Chic", Product_Title: "Tailored Black Velvet Evening Blazer Dress", Target_Network_Global: "Impact / Luxury Partner", Price_Tier_USD: "$180 - $380", Hook_Headline: "Quiet Luxury Night Out", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P09", Category: "Evening & Date Chic", Product_Title: "Sculpted Suede Slingback Kitten Heels", Target_Network_Global: "eBay Authenticated / Impact", Price_Tier_USD: "$110 - $260", Hook_Headline: "Elevated Evening Footwear", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P11", Category: "Clean Athleisure", Product_Title: "Espresso Sculpting Seamless Pilates Set", Target_Network_Global: "Impact Activewear", Price_Tier_USD: "$90 - $160", Hook_Headline: "Clean Girl Pilates Uniform", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P12", Category: "Clean Athleisure", Product_Title: "Sage Ribbed Long-Sleeve Zip Active Jacket", Target_Network_Global: "Impact Activewear", Price_Tier_USD: "$85 - $145", Hook_Headline: "Chic Morning Walk Aesthetic", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P16", Category: "Luxury Bags & Accessories", Product_Title: "Authenticated Coach Tabby Leather Shoulder Bag", Target_Network_Global: "eBay Authenticated", Price_Tier_USD: "$280 - $495", Hook_Headline: "Authenticated Designer Find", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P17", Category: "Luxury Bags & Accessories", Product_Title: "Pre-Loved Structured Italian Leather Work Tote", Target_Network_Global: "eBay Authenticated", Price_Tier_USD: "$320 - $680", Hook_Headline: "Forever Investment Tote", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P18", Category: "Luxury Bags & Accessories", Product_Title: "18K Gold Vermeil Layered Herringbone Necklace", Target_Network_Global: "Impact Fine Jewelry", Price_Tier_USD: "$95 - $190", Hook_Headline: "Everyday Gold Layering", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P21", Category: "Minimal Everyday", Product_Title: "Crisp Organic Cotton Oversized Poplin Shirt", Target_Network_Global: "Impact / Luxury Partner", Price_Tier_USD: "$85 - $155", Hook_Headline: "Capsule Wardrobe Hero", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P23", Category: "Minimal Everyday", Product_Title: "Oatmeal Ribbed Merino-Cashmere Cardigan", Target_Network_Global: "Impact / Amazon US", Price_Tier_USD: "$115 - $230", Hook_Headline: "Cozy Quiet Luxury Layer", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" },
+      { Product_ID: "P25", Category: "Minimal Everyday", Product_Title: "Soft Suede Minimalist Everyday Ankle Boots", Target_Network_Global: "eBay Authenticated", Price_Tier_USD: "$150 - $310", Hook_Headline: "Effortless Autumn-Winter Boots", Global_Affiliate_URL: "", India_Affiliate_URL: "", Product_Image_URL: "" }
+    ];
+
+    let allProducts = [];
+    let activeCategory = "All";
+    let userRegion = detectRegion();
+
+    function detectRegion() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz.includes("Kolkata") || tz.includes("Calcutta") || tz.includes("India")) {
+          return "INDIA";
+        }
+      } catch (e) {}
+      return "GLOBAL";
+    }
+
+    function setRegion(region) {
+      userRegion = region;
+      document.getElementById("btn-global").classList.toggle("active", region === "GLOBAL");
+      document.getElementById("btn-india").classList.toggle("active", region === "INDIA");
+      renderGrid();
+    }
+
+    function isValidUrl(url) {
+      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function getFallbackSearchUrl(title, region) {
+      const q = encodeURIComponent(title);
+      if (region === "INDIA") {
+        return `https://www.amazon.in/s?k=${q}`;
+      }
+      return `https://www.ebay.com/sch/i.html?_nkw=${q}`;
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(allProducts.map(p => p.Category).filter(Boolean))];
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = categories.map(cat => `
+        <button class="filter-pill ${cat === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("productGrid");
+      const hashId = window.location.hash.replace("#", "").toUpperCase();
+      const filtered = activeCategory === "All"
+        ? allProducts
+        : allProducts.filter(p => p.Category === activeCategory);
+
+      grid.innerHTML = filtered.map(p => {
+        const globalUrl = isValidUrl(p.Global_Affiliate_URL) ? p.Global_Affiliate_URL : getFallbackSearchUrl(p.Product_Title, "GLOBAL");
+        const indiaUrl = isValidUrl(p.India_Affiliate_URL) ? p.India_Affiliate_URL : getFallbackSearchUrl(p.Product_Title, "INDIA");
+        const hasImg = isValidUrl(p.Product_Image_URL);
+        const isHighlighted = hashId && p.Product_ID.toUpperCase() === hashId;
+
+        const primaryBtn = userRegion === "INDIA"
+          ? `<a class="shop-btn main" href="${indiaUrl}" target="_blank" rel="nofollow sponsored noopener">Shop in India (INR) &rarr;</a>
+             <a class="shop-btn alt" href="${globalUrl}" target="_blank" rel="nofollow sponsored noopener">Shop Global / US (${p.Price_Tier_USD || 'USD'})</a>`
+          : `<a class="shop-btn main" href="${globalUrl}" target="_blank" rel="nofollow sponsored noopener">Shop Global / US &rarr;</a>
+             <a class="shop-btn alt" href="${indiaUrl}" target="_blank" rel="nofollow sponsored noopener">Shop India Alternative (INR)</a>`;
+
+        const mediaHtml = hasImg
+          ? `<img src="${p.Product_Image_URL}" alt="${p.Product_Title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+             <div class="editorial-placeholder" style="display:none;">
+               <span class="editorial-code">Look ${p.Product_ID}</span>
+               <div class="editorial-hook">${p.Hook_Headline || p.Category}</div>
+               <span class="editorial-price">${p.Price_Tier_USD || 'Curated Edit'}</span>
+             </div>`
+          : `<div class="editorial-placeholder">
+               <span class="editorial-code">Look ${p.Product_ID}</span>
+               <div class="editorial-hook">${p.Hook_Headline || p.Category}</div>
+               <span class="editorial-price">${p.Price_Tier_USD || 'Curated Edit'}</span>
+             </div>`;
+
+        return `
+          <article class="card ${isHighlighted ? 'highlighted' : ''}" id="${p.Product_ID}">
+            <div class="card-media">
+              <span class="badge">${p.Category}</span>
+              ${mediaHtml}
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${p.Product_ID}</span>
+                <span>${p.Price_Tier_USD || ''}</span>
+              </div>
+              <h3 class="card-title">${p.Product_Title}</h3>
+              <p class="card-hook">${p.Hook_Headline || 'Curated quiet luxury essential.'}</p>
+              <div class="shop-actions">
+                ${primaryBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (hashId) {
+        const target = document.getElementById(hashId);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./products.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) allProducts = data;
+        }
+      } catch (e) {}
+
+      if (allProducts.length === 0) allProducts = FALLBACK_PRODUCTS;
+      setRegion(userRegion);
+      renderFilters();
+    }
+
+    window.addEventListener("hashchange", renderGrid);
+    init();
+  </script>
+</body>
+</html>
