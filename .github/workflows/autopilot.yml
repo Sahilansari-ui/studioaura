@@ -1,0 +1,46 @@
+name: StudioAura Daily Autopilot
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-autopilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install pandas requests pillow
+
+      - name: Sync Website & Build Daily Pins
+        env:
+          SHEET_URL: ${{ secrets.SHEET_URL }}
+          REPO_RAW_BASE: ${{ secrets.REPO_RAW_BASE }}
+        run: python autopilot.py --build
+
+      - name: Commit products.json & generated pins
+        run: |
+          git config user.name "StudioAura Autopilot"
+          git config user.email "actions@github.com"
+          git add products.json generated/
+          git diff --staged --quiet || git commit -m "Auto-sync products and daily pins"
+          git push
+
+      - name: Dispatch to Make.com Webhook
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+        run: python autopilot.py --dispatch
