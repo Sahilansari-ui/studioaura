@@ -19,7 +19,23 @@ SHEET_URL = os.environ.get("SHEET_URL", "").strip()
 REPO_RAW_BASE = os.environ.get("REPO_RAW_BASE", "").strip()
 if REPO_RAW_BASE and not REPO_RAW_BASE.endswith("/"):
     REPO_RAW_BASE += "/"
+
 MAKE_WEBHOOK_URL = os.environ.get("MAKE_WEBHOOK_URL", "").strip()
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+DAILY_IMAGE_PINS = 2
+DAILY_VIDEO_PINS = 1
+HISTORY_FILE = "posted_history.json"
+SITE_BASE_URL = "https://sahilansari-ui.github.io/studioaura/"
+
+PREFIX_TO_CATEGORY = {
+    "office": ("Quiet Luxury Office", "Quiet Luxury Office Outfits"),
+    "evening": ("Evening & Date Chic", "Modest Evening & Date Looks"),
+    "athleisure": ("Clean Athleisure", "Elevated Athleisure & Gym Chic"),
+    "luxury": ("Luxury Bags & Accessories", "Luxury Handbags & Fine Jewelry"),
+    "minimal": ("Minimal Everyday", "Minimal Capsule Wardrobe"),
+}
 
 CATEGORY_DEFAULT_IMAGE = {
     "Quiet Luxury Office": "assets/arena/office_01_full.jpg",
@@ -48,6 +64,25 @@ def load_sheet_tab(sheet_id: str, tab_name: str) -> pd.DataFrame:
     return pd.read_csv(StringIO(r.text)).fillna("")
 
 
+def load_history() -> dict:
+    if os.path.exists(HISTORY_FILE):
+        try:
+            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                data.setdefault("posted_images", [])
+                data.setdefault("posted_videos", [])
+                return data
+        except Exception:
+            pass
+    return {"posted_images": [], "posted_videos": []}
+
+
+def save_history(history: dict):
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=2, ensure_ascii=False)
+
+
 def load_font(size: int, serif: bool = False):
     candidates = (
         [
@@ -67,82 +102,69 @@ def load_font(size: int, serif: bool = False):
     return ImageFont.load_default()
 
 
-def resolve_local_image(rel_path: str):
-    rel_path = str(rel_path).strip().lstrip("/")
-    if rel_path and os.path.exists(rel_path):
-        return rel_path
-    for p in sorted(glob.glob("assets/arena/*.*")):
-        if p.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-            return p
-    return None
+def list_arena_images():
+    files = []
+    for p in sorted(glob.glob("assets/arena/*")):
+        if os.path.isfile(p) and p.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            files.append(p.replace("\\", "/"))
+    return files
 
 
-def make_editorial_base(width: int, height: int, category: str, product_id: str) -> Image.Image:
-    img = Image.new("RGB", (width, height), (242, 235, 225))
-    draw = ImageDraw.Draw(img)
-    for y in range(height):
-        ratio = y / max(height - 1, 1)
-        r = int(246 - 24 * ratio)
-        g = int(239 - 32 * ratio)
-        b = int(230 - 38 * ratio)
-        draw.line([(0, y), (width, y)], fill=(r, g, b))
-    draw.rectangle([48, 48, width - 48, height - 48], outline=(139, 94, 60), width=3)
-    f_eyebrow = load_font(28, serif=False)
-    f_brand = load_font(62, serif=True)
-    draw.text((width // 2, int(height * 0.28)), category.upper(), fill=(139, 94, 60), font=f_eyebrow, anchor="mm")
-    draw.text((width // 2, int(height * 0.36)), "ARENA. STUDIOAURA", fill=(28, 23, 20), font=f_brand, anchor="mm")
-    draw.text((width // 2, int(height * 0.43)), f"CURATED LOOK {product_id}", fill=(107, 94, 85), font=f_eyebrow, anchor="mm")
-    return img
+def infer_category_from_filename(rel_path: str):
+    fname = os.path.basename(rel_path).lower()
+    for prefix, (cat, board) in PREFIX_TO_CATEGORY.items():
+        if fname.startswith(prefix):
+            return cat, board
+    return "Quiet Luxury Office", "Quiet Luxury Office Outfits"
 
 
-def render_framed_card(image_path, width: int, height: int, category: str, title: str, product_id: str, out_path: str):
-    if image_path and os.path.exists(image_path):
-        base = Image.open(image_path).convert("RGB")
-        canvas = ImageOps.fit(base, (width, height), method=Image.Resampling.LANCZOS)
-    else:
-        canvas = make_editorial_base(width, height, category, product_id)
+def render_framed_card(image_path: str, width: int, height: int, category: str, title: str, cta_text: str, out_path: str):
+    base = Image.open(image_path).convert("RGB")
+    canvas = ImageOps.fit(base, (width, height), method=Image.Resampling.LANCZOS)
 
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
 
-    # Top brand badge
-    odraw.rounded_rectangle([width // 2 - 220, 44, width // 2 + 220, 102], radius=28, fill=(28, 23, 20, 185))
-    f_top = load_font(24, serif=False)
-    odraw.text((width // 2, 73), "ARENA. STUDIOAURA", fill=(250, 247, 242, 255), font=f_top, anchor="mm")
+    for y in range(0, int(height * 0.14)):
+        alpha = int(130 * (1 - y / max(int(height * 0.14), 1)))
+        odraw.line([(0, y), (width, y)], fill=(18, 15, 13, alpha))
 
-    # Bottom gradient panel
-    panel_top = int(height * 0.68)
+    odraw.rounded_rectangle([width // 2 - 210, 44, width // 2 + 210, 98], radius=27, fill=(24, 20, 17, 175))
+    f_top = load_font(22, serif=False)
+    odraw.text((width // 2, 71), "ARENA. STUDIOAURA", fill=(250, 247, 242, 255), font=f_top, anchor="mm")
+
+    panel_top = int(height * 0.66)
     for y in range(panel_top, height):
-        alpha = int(225 * ((y - panel_top) / max(height - panel_top, 1)) ** 0.85)
-        odraw.line([(0, y), (width, y)], fill=(22, 18, 15, alpha))
+        alpha = int(232 * ((y - panel_top) / max(height - panel_top, 1)) ** 0.85)
+        odraw.line([(0, y), (width, y)], fill=(20, 16, 13, alpha))
 
-    f_cat = load_font(26, serif=False)
-    f_title = load_font(48, serif=True)
-    f_cta = load_font(24, serif=False)
+    f_cat = load_font(24, serif=False)
+    f_title = load_font(46, serif=True)
+    f_cta = load_font(22, serif=False)
 
     short_title = title.split("|")[0].strip() if "|" in title else title
-    wrapped = textwrap.wrap(short_title, width=26)[:3]
+    wrapped = textwrap.wrap(short_title, width=25)[:3]
 
-    odraw.text((width // 2, int(height * 0.76)), category.upper(), fill=(224, 193, 160, 255), font=f_cat, anchor="mm")
-    y_cursor = int(height * 0.815)
+    odraw.text((width // 2, int(height * 0.75)), category.upper(), fill=(224, 193, 160, 255), font=f_cat, anchor="mm")
+    y_cursor = int(height * 0.805)
     for line in wrapped:
         odraw.text((width // 2, y_cursor), line, fill=(250, 247, 242, 255), font=f_title, anchor="mm")
-        y_cursor += 58
+        y_cursor += 56
 
-    odraw.rounded_rectangle([width // 2 - 190, height - 108, width // 2 + 190, height - 48], radius=30, fill=(250, 247, 242, 240))
-    odraw.text((width // 2, height - 78), "SHOP THE LOOKBOOK", fill=(28, 23, 20, 255), font=f_cta, anchor="mm")
+    odraw.rounded_rectangle([width // 2 - 195, height - 104, width // 2 + 195, height - 48], radius=28, fill=(250, 247, 242, 242))
+    odraw.text((width // 2, height - 76), cta_text, fill=(24, 20, 17, 255), font=f_cta, anchor="mm")
 
     final_img = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     final_img.save(out_path, "JPEG", quality=92)
 
 
-def render_video_pin(primary_img, secondary_img, category: str, title: str, product_id: str, out_mp4: str):
+def render_video_pin(primary_img: str, secondary_img: str, category: str, title: str, out_mp4: str):
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     frame1 = out_mp4 + "_f1.jpg"
     frame2 = out_mp4 + "_f2.jpg"
-    render_framed_card(primary_img, 1080, 1920, category, title, product_id, frame1)
-    render_framed_card(secondary_img or primary_img, 1080, 1920, category, title, product_id, frame2)
+    render_framed_card(primary_img, 1080, 1920, category, title, "TAP LINK TO SHOP", frame1)
+    render_framed_card(secondary_img or primary_img, 1080, 1920, category, "Curated Quiet Luxury Edit", "ARENA. STUDIOAURA", frame2)
 
     cmd = [
         "ffmpeg", "-y",
@@ -150,12 +172,12 @@ def render_video_pin(primary_img, secondary_img, category: str, title: str, prod
         "-i", frame2,
         "-filter_complex",
         (
-            "[0:v]scale=1200:-1,zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=105:s=1080x1920:fps=30,fps=30,settb=1/30,setpts=PTS-STARTPTS,format=yuv420p[v0];"
-            "[1:v]scale=1200:-1,zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=105:s=1080x1920:fps=30,fps=30,settb=1/30,setpts=PTS-STARTPTS,format=yuv420p[v1];"
-            "[v0][v1]xfade=transition=fade:duration=0.6:offset=2.9,format=yuv420p[v]"
+            "[0:v]scale=1240:-1,zoompan=z='min(zoom+0.0014,1.14)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=105:s=1080x1920:fps=30,fps=30,settb=1/30,setpts=PTS-STARTPTS,format=yuv420p[v0];"
+            "[1:v]scale=1240:-1,zoompan=z='if(lte(on,1),1.14,max(1.0,zoom-0.0014))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=105:s=1080x1920:fps=30,fps=30,settb=1/30,setpts=PTS-STARTPTS,format=yuv420p[v1];"
+            "[v0][v1]xfade=transition=smoothleft:duration=0.6:offset=2.9,format=yuv420p[v]"
         ),
         "-map", "[v]",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-movflags", "+faststart",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart",
         out_mp4,
     ]
     subprocess.run(cmd, check=True)
@@ -166,12 +188,13 @@ def render_video_pin(primary_img, secondary_img, category: str, title: str, prod
 
 def build_mode():
     sheet_id = extract_sheet_id(SHEET_URL)
-    print("Syncing Google Sheet...")
+    print("Syncing Google Sheet Product_Vault...")
     vault_df = load_sheet_tab(sheet_id, "Product_Vault")
-    queue_df = load_sheet_tab(sheet_id, "4Month_Autopilot_Queue")
 
-    # 1. Sync products.json for live website
     products = []
+    img_to_product = {}
+    cat_to_products = {}
+
     for _, row in vault_df.iterrows():
         pid = str(row.get("Product_ID", "")).strip()
         if not pid:
@@ -190,80 +213,152 @@ def build_mode():
             item["India_Affiliate_URL"] = ""
         products.append(item)
 
+        fname = item["Product_Image_URL"].split("/")[-1].lower()
+        if fname:
+            img_to_product[fname] = item
+        cat_to_products.setdefault(item.get("Category", ""), []).append(item)
+
     with open("products.json", "w", encoding="utf-8") as f:
         json.dump(products, f, indent=2, ensure_ascii=False)
     print(f"Saved products.json ({len(products)} products).")
 
-    # 2. Generate today's 5 pins (IST)
+    all_images = list_arena_images()
+    history = load_history()
+    posted_imgs = set(history.get("posted_images", []))
+    posted_vids = set(history.get("posted_videos", []))
+
+    fresh_for_image = [p for p in all_images if p not in posted_imgs]
+    fresh_for_video = [p for p in all_images if p not in posted_vids]
+
     today_ist = datetime.now(IST).strftime("%Y-%m-%d")
-    queue_df["Post_Date"] = queue_df["Post_Date"].astype(str).str.strip()
-    queue_df["Status"] = queue_df["Status"].astype(str).str.strip().str.upper()
-
-    todays = queue_df[(queue_df["Post_Date"] == today_ist) & (queue_df["Status"] != "POSTED")]
-    if todays.empty:
-        print(f"No pins matched {today_ist}; picking next 5 PENDING pins.")
-        todays = queue_df[queue_df["Status"] != "POSTED"].head(5)
-
     out_dir = os.path.join("generated", today_ist)
     os.makedirs(out_dir, exist_ok=True)
     manifest = []
 
-    for _, row in todays.iterrows():
-        qid = str(row.get("Queue_ID", "PIN")).strip()
-        pin_type = str(row.get("Pin_Type", "IMAGE_PIN")).strip().upper()
-        pid = str(row.get("Product_ID", "")).strip()
-        category = str(row.get("Category", "Quiet Luxury")).strip()
-        title = str(row.get("Pin_Title_SEO", row.get("Product_Name", ""))).strip()
-        desc = str(row.get("Pin_Description_Hashtags", "")).strip()
-        board = str(row.get("Pinterest_Board", "Quiet Luxury")).strip()
-        dest_url = str(row.get("Destination_URL", "https://sahilansari-ui.github.io/studioaura/")).strip()
-        post_time = str(row.get("Post_Time_IST", "")).strip()
-
-        p_img = resolve_local_image(row.get("Arena_Primary_Photo", ""))
-        s_img = resolve_local_image(row.get("Arena_Secondary_Photo", ""))
-
-        if pin_type == "VIDEO_PIN":
-            rel_out = f"generated/{today_ist}/{qid}.mp4"
-            render_video_pin(p_img, s_img, category, title, pid, rel_out)
+    def match_metadata(rel_path: str):
+        fname = os.path.basename(rel_path).lower()
+        prod = img_to_product.get(fname)
+        if prod:
+            cat = prod.get("Category", "Quiet Luxury Office")
+            board = prod.get("Pinterest_Board", "Quiet Luxury Office Outfits")
+            pid = prod.get("Product_ID", "P01")
+            hook = prod.get("Hook_Headline", prod.get("Product_Title", "Quiet Luxury Edit"))
+            title = f"{hook} | {prod.get('Product_Title', '')}".strip(" |")
         else:
-            rel_out = f"generated/{today_ist}/{qid}.jpg"
-            render_framed_card(p_img, 1000, 1500, category, title, pid, rel_out)
+            cat, board = infer_category_from_filename(rel_path)
+            cat_prods = cat_to_products.get(cat, products)
+            prod = cat_prods[0] if cat_prods else {}
+            pid = prod.get("Product_ID", "P01")
+            title = f"{cat} Capsule Inspiration | Arena StudioAura"
+        desc = (
+            f"Elevate your {cat} wardrobe with this curated StudioAura look. "
+            f"Tap the link to shop exact & similar pieces (India & Global links available). "
+            f"AI-assisted fashion lookbook | Affiliate links included. "
+            f"#QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe"
+        )
+        dest_url = f"{SITE_BASE_URL}#{pid}"
+        return pid, cat, board, title, desc, dest_url
 
-        media_url = (REPO_RAW_BASE + rel_out) if REPO_RAW_BASE else rel_out
+    selected_img_paths = fresh_for_image[:DAILY_IMAGE_PINS]
+    for idx, img_path in enumerate(selected_img_paths, start=1):
+        pid, cat, board, title, desc, dest_url = match_metadata(img_path)
+        qid = f"{today_ist}-IMG-{idx:02d}"
+        rel_out = f"generated/{today_ist}/{qid}.jpg"
+        render_framed_card(img_path, 1000, 1500, cat, title, "SHOP THE LOOKBOOK", rel_out)
+        history["posted_images"].append(img_path)
         manifest.append({
             "queue_id": qid,
             "post_date": today_ist,
-            "post_time_ist": post_time,
-            "pin_type": pin_type,
+            "pin_type": "IMAGE_PIN",
             "product_id": pid,
-            "category": category,
+            "category": cat,
             "title": title,
             "description": desc,
             "board": board,
             "destination_url": dest_url,
-            "media_url": media_url,
+            "media_url": (REPO_RAW_BASE + rel_out) if REPO_RAW_BASE else rel_out,
+            "local_file": rel_out,
+            "source_photo": img_path,
         })
-        print(f"Generated {pin_type}: {rel_out}")
+        print(f"Generated fresh IMAGE_PIN: {rel_out} from {img_path}")
 
+    selected_vid_paths = fresh_for_video[:DAILY_VIDEO_PINS]
+    for idx, img_path in enumerate(selected_vid_paths, start=1):
+        pid, cat, board, title, desc, dest_url = match_metadata(img_path)
+        prefix = os.path.basename(img_path).lower().split("_")[0]
+        same_cat = [p for p in all_images if os.path.basename(p).lower().startswith(prefix) and p != img_path]
+        second_img = same_cat[0] if same_cat else img_path
+
+        qid = f"{today_ist}-VID-{idx:02d}"
+        rel_out = f"generated/{today_ist}/{qid}.mp4"
+        render_video_pin(img_path, second_img, cat, title, rel_out)
+        history["posted_videos"].append(img_path)
+        manifest.append({
+            "queue_id": qid,
+            "post_date": today_ist,
+            "pin_type": "VIDEO_PIN",
+            "product_id": pid,
+            "category": cat,
+            "title": title,
+            "description": desc,
+            "board": board,
+            "destination_url": dest_url,
+            "media_url": (REPO_RAW_BASE + rel_out) if REPO_RAW_BASE else rel_out,
+            "local_file": rel_out,
+            "source_photo": img_path,
+        })
+        print(f"Generated fresh VIDEO_PIN: {rel_out} from {img_path} + {second_img}")
+
+    if not manifest:
+        print("ALL PHOTOS USED! Sunday fresh drop upload karo assets/arena/ mein taaki naye fresh pins aur videos ban sakein.")
+
+    save_history(history)
     with open("generated/today_pins.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
-    print(f"Saved generated/today_pins.json ({len(manifest)} pins).")
+    print(f"Saved generated/today_pins.json ({len(manifest)} items). Remaining fresh images: {len(fresh_for_image) - len(selected_img_paths)}")
 
 
 def dispatch_mode():
-    if not MAKE_WEBHOOK_URL:
-        print("MAKE_WEBHOOK_URL abhi set nahi hai. Pins generated/today_pins.json mein ready hain.")
-        return
     if not os.path.exists("generated/today_pins.json"):
         print("No generated/today_pins.json found.")
         return
-    time.sleep(10)
+
     with open("generated/today_pins.json", "r", encoding="utf-8") as f:
         pins = json.load(f)
+
+    if not pins:
+        print("No new pins to dispatch today. Upload fresh photos to assets/arena/.")
+        return
+
+    time.sleep(8)
     for pin in pins:
-        resp = requests.post(MAKE_WEBHOOK_URL, json=pin, timeout=30)
-        print(f"Sent {pin['queue_id']} to Make.com -> HTTP {resp.status_code}")
-        time.sleep(2)
+        if pin["pin_type"] == "IMAGE_PIN":
+            if MAKE_WEBHOOK_URL:
+                resp = requests.post(MAKE_WEBHOOK_URL, json=pin, timeout=30)
+                print(f"Sent IMAGE_PIN {pin['queue_id']} to Make.com -> HTTP {resp.status_code}")
+                time.sleep(2)
+            else:
+                print(f"MAKE_WEBHOOK_URL not set. Skipping Make.com for {pin['queue_id']}.")
+
+        if pin["pin_type"] == "VIDEO_PIN":
+            if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID and os.path.exists(pin.get("local_file", "")):
+                caption = (
+                    f"🎬 {pin['title']}\n\n"
+                    f"📌 Board: {pin['board']}\n"
+                    f"🔗 Link: {pin['destination_url']}\n\n"
+                    f"{pin['description']}"
+                )[:1020]
+                tg_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo"
+                with open(pin["local_file"], "rb") as vf:
+                    resp = requests.post(
+                        tg_url,
+                        data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption},
+                        files={"video": vf},
+                        timeout=90,
+                    )
+                print(f"Sent VIDEO_PIN {pin['queue_id']} to Telegram -> HTTP {resp.status_code}")
+            else:
+                print(f"Telegram not configured yet; video ready in GitHub: {pin['media_url']}")
 
 
 if __name__ == "__main__":
