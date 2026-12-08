@@ -26,21 +26,23 @@ jobs:
           sudo apt-get install -y ffmpeg
           pip install pandas requests pillow
 
-      - name: Sync Website & Build Daily Pins
+      - name: Sync Website & Build Fresh Daily Pins + Video
         env:
           SHEET_URL: ${{ secrets.SHEET_URL }}
           REPO_RAW_BASE: ${{ secrets.REPO_RAW_BASE }}
         run: python autopilot.py --build
 
-      - name: Commit products.json & generated pins
+      - name: Commit products.json, history & generated media
         run: |
           git config user.name "StudioAura Autopilot"
           git config user.email "actions@github.com"
-          git add products.json generated/
-          git diff --staged --quiet || git commit -m "Auto-sync products and daily pins"
+          git add products.json generated/ posted_history.json
+          git diff --staged --quiet || git commit -m "Auto-sync fresh pins, video & history"
           git push
 
-      - name: Dispatch to Make.com Webhook
+      - name: Dispatch Image Pins (Make.com) & Video Pin (Telegram)
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python autopilot.py --dispatch
