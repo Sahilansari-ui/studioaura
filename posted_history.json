@@ -1,9 +1,12 @@
 {
   "posted_images": [
     "assets/arena/athleisure_01_full.jpg",
-    "assets/arena/athleisure_02_mid.jpg"
+    "assets/arena/athleisure_02_mid.jpg",
+    "assets/arena/athleisure_03_closeup.jpg",
+    "assets/arena/athleisure_04_seated.jpg"
   ],
   "posted_videos": [
-    "assets/arena/athleisure_01_full.jpg"
+    "assets/arena/athleisure_01_full.jpg",
+    "assets/arena/athleisure_02_mid.jpg"
   ]
 }

@@ -3,42 +3,42 @@
     "queue_id": "2026-12-08-IMG-01",
     "post_date": "2026-12-08",
     "pin_type": "IMAGE_PIN",
-    "product_id": "P11",
+    "product_id": "P13",
     "category": "Clean Athleisure",
-    "title": "Clean Girl Pilates Uniform | Espresso Sculpting Seamless Pilates Set",
+    "title": "Off-Duty Model Activewear | High-Waist Soft-Touch Studio Flare Leggings",
     "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
     "board": "Elevated Athleisure & Gym Chic",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P11",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P13",
     "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-08/2026-12-08-IMG-01.jpg",
     "local_file": "generated/2026-12-08/2026-12-08-IMG-01.jpg",
-    "source_photo": "assets/arena/athleisure_01_full.jpg"
+    "source_photo": "assets/arena/athleisure_03_closeup.jpg"
   },
   {
     "queue_id": "2026-12-08-IMG-02",
     "post_date": "2026-12-08",
     "pin_type": "IMAGE_PIN",
+    "product_id": "P15",
+    "category": "Clean Athleisure",
+    "title": "Aesthetic Gym Essential | Luxury Insulated Matte Wellness Tumbler",
+    "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
+    "board": "Elevated Athleisure & Gym Chic",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P15",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-08/2026-12-08-IMG-02.jpg",
+    "local_file": "generated/2026-12-08/2026-12-08-IMG-02.jpg",
+    "source_photo": "assets/arena/athleisure_04_seated.jpg"
+  },
+  {
+    "queue_id": "2026-12-08-VID-01",
+    "post_date": "2026-12-08",
+    "pin_type": "VIDEO_PIN",
     "product_id": "P12",
     "category": "Clean Athleisure",
     "title": "Chic Morning Walk Aesthetic | Sage Ribbed Long-Sleeve Zip Active Jacket",
     "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
     "board": "Elevated Athleisure & Gym Chic",
     "destination_url": "https://sahilansari-ui.github.io/studioaura/#P12",
-    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-08/2026-12-08-IMG-02.jpg",
-    "local_file": "generated/2026-12-08/2026-12-08-IMG-02.jpg",
-    "source_photo": "assets/arena/athleisure_02_mid.jpg"
-  },
-  {
-    "queue_id": "2026-12-08-VID-01",
-    "post_date": "2026-12-08",
-    "pin_type": "VIDEO_PIN",
-    "product_id": "P11",
-    "category": "Clean Athleisure",
-    "title": "Clean Girl Pilates Uniform | Espresso Sculpting Seamless Pilates Set",
-    "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
-    "board": "Elevated Athleisure & Gym Chic",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P11",
     "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-08/2026-12-08-VID-01.mp4",
     "local_file": "generated/2026-12-08/2026-12-08-VID-01.mp4",
-    "source_photo": "assets/arena/athleisure_01_full.jpg"
+    "source_photo": "assets/arena/athleisure_02_mid.jpg"
   }
 ]
