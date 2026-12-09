@@ -6,7 +6,8 @@
     "assets/arena/athleisure_04_seated.jpg",
     "assets/arena/athleisure_05_trainers.jpg",
     "assets/arena/evening_01_full.jpg",
-    "assets/arena/office_01_full.jpg"
+    "assets/arena/office_01_full.jpg",
+    "assets/arena/evening_02_mid.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -15,7 +16,7 @@
     "assets/arena/evening_01_full.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "office",
+  "last_prefix": "evening",
   "last_video_date": "2026-12-09",
-  "template_index": 1
+  "template_index": 0
 }
