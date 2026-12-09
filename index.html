@@ -954,7 +954,8 @@
   <script>
     let allProducts = [];
     let activeCategory = 'All';
-    let activeRegion = 'IN';
+    const userTz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+let activeRegion = (userTz.includes('kolkata') || userTz.includes('calcutta')) ? 'IN' : 'GL';
     let hasAnyGlobal = false;
     let showSavedOnly = false;
     let currentModalId = null;
@@ -1159,6 +1160,8 @@
         document.getElementById('statLooks').textContent = allProducts.length;
         hasAnyGlobal = allProducts.some(p => (p.Global_Affiliate_URL || '').trim().startsWith('http'));
         if (hasAnyGlobal) document.getElementById('regionToggle').classList.add('visible');
+        document.getElementById('btnIN').classList.toggle('active', activeRegion === 'IN');
+        document.getElementById('btnGL').classList.toggle('active', activeRegion === 'GL');
 
         renderCategories();
         renderGrid();
