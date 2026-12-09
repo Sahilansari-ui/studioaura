@@ -10,9 +10,10 @@ from io import StringIO
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 
+import numpy as np
 import pandas as pd
 import requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 IST = timezone(timedelta(hours=5, minutes=30))
 SHEET_URL = os.environ.get("SHEET_URL", "").strip()
@@ -29,6 +30,7 @@ PINS_PER_RUN = 1
 ENABLE_AUTO_VIDEO = True
 MUSIC_FILE = "assets/music/bg.mp3"
 CUSTOM_VIDEO_DIR = "assets/videos"
+FONTS_DIR = "assets/fonts"
 HISTORY_FILE = "posted_history.json"
 SITE_BASE_URL = "https://sahilansari-ui.github.io/studioaura/"
 
@@ -52,26 +54,128 @@ CATEGORY_DEFAULT_IMAGE = {
 
 LUXURY_VIDEO_QUOTES = {
     "Quiet Luxury Office": (
-        "THE OLD MONEY RULE",
-        "Structured tailoring, neutral tones, zero loud logos.",
+        "Old Money Rule",
+        "Structured tailoring, neutral tones, zero logos.",
     ),
     "Evening & Date Chic": (
-        "EFFORTLESS EVENING GRACE",
-        "Fluid silhouettes & soft luster that command the room.",
+        "Evening Grace",
+        "Fluid silhouettes that quietly command the room.",
     ),
     "Clean Athleisure": (
-        "OFF-DUTY MODEL UNIFORM",
-        "Sculpted neutrals designed for pilates to coffee runs.",
+        "Off-Duty Uniform",
+        "Sculpted neutrals from pilates to coffee runs.",
     ),
     "Luxury Bags & Accessories": (
-        "THE FINISHING TOUCH",
-        "One timeless accent elevates the entire capsule wardrobe.",
+        "Finishing Touch",
+        "One timeless piece elevates the whole look.",
     ),
     "Minimal Everyday": (
-        "LESS, BUT BETTER",
-        "Crisp essentials built to wear effortlessly on repeat.",
+        "Less, But Better",
+        "Crisp essentials made to wear on repeat.",
     ),
 }
+
+# Trending handwritten & editorial Google Fonts auto-downloaded cleanly
+FONT_SPECS = {
+    "script": {
+        "filename": "Allura-Regular.ttf",
+        "css_url": "https://fonts.googleapis.com/css?family=Allura",
+        "fallback_urls": [
+            "https://github.com/google/fonts/raw/main/ofl/allura/Allura-Regular.ttf",
+            "https://github.com/google/fonts/raw/main/ofl/greatvibes/GreatVibes-Regular.ttf",
+        ],
+    },
+    "script_alt": {
+        "filename": "GreatVibes-Regular.ttf",
+        "css_url": "https://fonts.googleapis.com/css?family=Great+Vibes",
+        "fallback_urls": [
+            "https://github.com/google/fonts/raw/main/ofl/greatvibes/GreatVibes-Regular.ttf",
+            "https://github.com/google/fonts/raw/main/ofl/allura/Allura-Regular.ttf",
+        ],
+    },
+    "serif_italic": {
+        "filename": "CormorantGaramond-Italic.ttf",
+        "css_url": "https://fonts.googleapis.com/css?family=Cormorant+Garamond:600italic",
+        "fallback_urls": [
+            "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond-SemiBoldItalic.ttf",
+        ],
+    },
+    "sans": {
+        "filename": "Montserrat-Medium.ttf",
+        "css_url": "https://fonts.googleapis.com/css?family=Montserrat:500",
+        "fallback_urls": [
+            "https://github.com/google/fonts/raw/main/ofl/montserrat/static/Montserrat-Medium.ttf",
+        ],
+    },
+}
+
+
+def ensure_font_file(role: str):
+    os.makedirs(FONTS_DIR, exist_ok=True)
+    spec = FONT_SPECS.get(role)
+    if not spec:
+        return None
+    local_path = os.path.join(FONTS_DIR, spec["filename"])
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 5000:
+        return local_path
+
+    try:
+        css_resp = requests.get(spec["css_url"], timeout=15)
+        if css_resp.status_code == 200:
+            m = re.search(r"url\((https://fonts\.gstatic\.com/[^)]+\.ttf)\)", css_resp.text)
+            if m:
+                ttf_resp = requests.get(m.group(1), timeout=20)
+                if ttf_resp.status_code == 200 and len(ttf_resp.content) > 5000:
+                    with open(local_path, "wb") as f:
+                        f.write(ttf_resp.content)
+                    ImageFont.truetype(local_path, 24)
+                    return local_path
+    except Exception:
+        pass
+
+    for url in spec.get("fallback_urls", []):
+        try:
+            r = requests.get(url, timeout=20)
+            if r.status_code == 200 and len(r.content) > 5000:
+                with open(local_path, "wb") as f:
+                    f.write(r.content)
+                ImageFont.truetype(local_path, 24)
+                return local_path
+        except Exception:
+            continue
+    return None
+
+
+def load_font(size: int, role: str = "sans"):
+    fpath = ensure_font_file(role)
+    if fpath:
+        try:
+            return ImageFont.truetype(fpath, size)
+        except Exception:
+            pass
+
+    local_fallbacks = {
+        "script": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+        ],
+        "script_alt": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+        ],
+        "serif_italic": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+        ],
+        "sans": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ],
+    }
+    for path in local_fallbacks.get(role, local_fallbacks["sans"]):
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
 
 
 def extract_sheet_id(url: str) -> str:
@@ -122,26 +226,6 @@ def save_history(history: dict):
         json.dump(history, f, indent=2, ensure_ascii=False)
 
 
-def load_font(size: int, serif: bool = False):
-    candidates = (
-        [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-        ]
-        if serif
-        else [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        ]
-    )
-    for path in candidates:
-        if os.path.exists(path):
-            return ImageFont.truetype(path, size)
-    return ImageFont.load_default()
-
-
 def list_arena_images():
     files = []
     for p in sorted(glob.glob("assets/arena/*")):
@@ -187,174 +271,245 @@ def pick_next_round_robin(fresh_images: list, last_prefix: str):
     return fresh_images[0]
 
 
+def resize_zero_crop(base: Image.Image, target_w: int = 1000) -> Image.Image:
+    """Keeps 100% of full original photo — ZERO head/hair crop, ZERO shoe crop."""
+    orig_w, orig_h = base.size
+    ratio = orig_h / max(orig_w, 1)
+    clamped_ratio = max(1.20, min(1.78, ratio))
+    target_h = int(round(target_w * clamped_ratio))
+    if abs(ratio - clamped_ratio) < 0.02:
+        return base.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    return ImageOps.fit(base, (target_w, target_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+
+
+def fit_video_no_head_shoe_crop(base: Image.Image, W: int = 1080, H: int = 1920) -> Image.Image:
+    """Fits to 1080x1920 vertical video WITHOUT cutting head/hair or shoes."""
+    orig_w, orig_h = base.size
+    src_ratio = orig_w / max(orig_h, 1)
+    dst_ratio = W / H
+    if src_ratio >= dst_ratio:
+        return ImageOps.fit(base, (W, H), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    bg = ImageOps.fit(base, (W, H), method=Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+    fg = ImageOps.contain(base, (W, H), method=Image.Resampling.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+    return bg
+
+
+def find_empty_side_zone(pil_img: Image.Image):
+    """
+    Scans 6 peripheral negative-space zones (strictly LEFT 34% or RIGHT 34% margins)
+    so the center column where the model stands/sits is 100% untouched.
+    """
+    W, H = pil_img.size
+    arr = np.asarray(pil_img.convert("RGB"), dtype=np.float32)
+    gray = pil_img.convert("L")
+    edges = np.asarray(gray.filter(ImageFilter.FIND_EDGES), dtype=np.float32) / 255.0
+
+    ycbcr = np.asarray(pil_img.convert("YCbCr"), dtype=np.float32)
+    cb, cr = ycbcr[:, :, 1], ycbcr[:, :, 2]
+    skin_mask = ((cb >= 80) & (cb <= 125) & (cr >= 135) & (cr <= 170)).astype(np.float32)
+    lum = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+
+    candidates = [
+        ("bottom_left",  (int(W * 0.04), int(H * 0.68), int(W * 0.36), int(H * 0.92)), "left",  0.00),
+        ("bottom_right", (int(W * 0.64), int(H * 0.68), int(W * 0.96), int(H * 0.92)), "right", 0.02),
+        ("top_left",     (int(W * 0.04), int(H * 0.06), int(W * 0.36), int(H * 0.28)), "left",  0.03),
+        ("top_right",    (int(W * 0.64), int(H * 0.06), int(W * 0.96), int(H * 0.28)), "right", 0.03),
+        ("mid_left",     (int(W * 0.03), int(H * 0.38), int(W * 0.34), int(H * 0.62)), "left",  0.06),
+        ("mid_right",    (int(W * 0.66), int(H * 0.38), int(W * 0.97), int(H * 0.62)), "right", 0.06),
+    ]
+
+    best = None
+    best_cost = 1e9
+    for name, (x1, y1, x2, y2), align, bias in candidates:
+        e_mean = float(edges[y1:y2, x1:x2].mean())
+        l_std = float(lum[y1:y2, x1:x2].std()) / 255.0
+        s_frac = float(skin_mask[y1:y2, x1:x2].mean())
+        cost = (e_mean * 2.5) + (l_std * 0.9) + (s_frac * 3.5) + bias
+        if cost < best_cost:
+            best_cost = cost
+            mean_lum = float(lum[y1:y2, x1:x2].mean())
+            best = (name, (x1, y1, x2, y2), align, mean_lum > 188.0)
+    return best
+
+
+def draw_soft_handwritten_block(
+    canvas: Image.Image,
+    zone_box: tuple,
+    align: str,
+    is_bright_bg: bool,
+    kicker: str,
+    script_lines: list,
+    sub_line: str,
+    script_role: str = "script",
+    scale_factor: float = 1.0,
+) -> Image.Image:
+    """Floating borderless handwritten typography strictly inside the empty zone."""
+    W, H = canvas.size
+    x1, y1, x2, y2 = zone_box
+    box_w = x2 - x1
+
+    f_kicker = load_font(max(13, int(16 * scale_factor)), role="sans")
+    f_sub = load_font(max(14, int(18 * scale_factor)), role="serif_italic")
+
+    probe_draw = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    script_size = max(46, int(68 * scale_factor))
+    f_script = load_font(script_size, role=script_role)
+    while script_size > int(34 * scale_factor):
+        f_script = load_font(script_size, role=script_role)
+        max_w = max(
+            (probe_draw.textbbox((0, 0), ln, font=f_script)[2] for ln in script_lines),
+            default=0,
+        )
+        if max_w <= box_w - 6:
+            break
+        script_size -= 3
+
+    if is_bright_bg:
+        main_col = (28, 22, 18, 250)
+        accent_col = (128, 86, 46, 245)
+        sub_col = (56, 46, 38, 235)
+        glow_col = (255, 252, 246, 130)
+        shadow_col = (255, 252, 246, 150)
+    else:
+        main_col = (252, 248, 242, 255)
+        accent_col = (238, 212, 174, 250)
+        sub_col = (242, 234, 224, 240)
+        glow_col = (16, 12, 10, 110)
+        shadow_col = (14, 10, 8, 175)
+
+    glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow_layer)
+    pad_x = int(20 * scale_factor)
+    pad_y = int(16 * scale_factor)
+    gdraw.ellipse([x1 - pad_x, y1 - pad_y, x2 + pad_x, y2 + pad_y], fill=glow_col)
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(int(48 * scale_factor)))
+
+    txt_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sh_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    tdraw = ImageDraw.Draw(txt_layer)
+    sdraw = ImageDraw.Draw(sh_layer)
+
+    anchor = "lm" if align == "left" else "rm"
+    ax = x1 + int(6 * scale_factor) if align == "left" else x2 - int(6 * scale_factor)
+
+    line_step = int(script_size * 0.96)
+    total_h = int(26 * scale_factor) + len(script_lines) * line_step + int(40 * scale_factor)
+    y_curr = y1 + max(10, (y2 - y1 - total_h) // 2)
+
+    def put_text(x, y, text, font, fill):
+        sdraw.text((x + 2, y + 3), text, font=font, fill=shadow_col, anchor=anchor)
+        tdraw.text((x, y), text, font=font, fill=fill, anchor=anchor)
+
+    line_w = int(48 * scale_factor)
+    lx1 = ax if align == "left" else ax - line_w
+    lx2 = ax + line_w if align == "left" else ax
+    tdraw.line([(lx1, y_curr), (lx2, y_curr)], fill=accent_col, width=max(1, int(2 * scale_factor)))
+    y_curr += int(20 * scale_factor)
+
+    put_text(ax, y_curr, kicker.upper(), f_kicker, accent_col)
+    y_curr += int(42 * scale_factor)
+
+    for ln in script_lines:
+        put_text(ax, y_curr, ln, f_script, main_col)
+        y_curr += line_step
+
+    y_curr += int(10 * scale_factor)
+    put_text(ax, y_curr, sub_line, f_sub, sub_col)
+
+    sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(int(4 * scale_factor)))
+
+    out = canvas.convert("RGBA")
+    out = Image.alpha_composite(out, glow_layer)
+    out = Image.alpha_composite(out, sh_layer)
+    out = Image.alpha_composite(out, txt_layer)
+    return out.convert("RGB")
+
+
 def render_pin_image(image_path: str, category: str, title: str, pid: str, out_path: str, template_idx: int = 0):
-    W, H = 1000, 1500
     base = Image.open(image_path).convert("RGB")
-    mode = template_idx % 3
-    short_title = title.split("|")[0].strip() if "|" in title else title
+    canvas = resize_zero_crop(base, target_w=1000)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
-    if mode == 0:
-        # Template 0: Vogue Ivory Frame (0% of photo covered)
-        canvas = Image.new("RGB", (W, H), (248, 243, 236))
-        draw = ImageDraw.Draw(canvas)
-        draw.rectangle([26, 26, W - 26, H - 26], outline=(218, 205, 188), width=2)
+    zone_name, zone_box, align, is_bright = find_empty_side_zone(canvas)
+    short_title = title.split("|")[0].strip() if "|" in title else title
+    wrapped = textwrap.wrap(short_title, width=13)[:2]
 
-        f_brand = load_font(20, serif=False)
-        draw.text((W // 2, 58), "ARENA. STUDIOAURA   •   CAPSULE EDIT", fill=(115, 98, 82), font=f_brand, anchor="mm")
+    mode = template_idx % 2
+    script_role = "script" if mode == 0 else "script_alt"
+    kicker = f"✦  Look {pid}" if mode == 0 else f"StudioAura  •  {pid}"
+    sub_line = "arena. studioaura  —  shop look" if mode == 0 else f"{category}  •  tap to shop"
 
-        fitted = ImageOps.fit(base, (W - 116, 1140), method=Image.Resampling.LANCZOS)
-        canvas.paste(fitted, (58, 92))
-
-        f_cat = load_font(19, serif=False)
-        f_title = load_font(38, serif=True)
-        f_cta = load_font(18, serif=False)
-
-        draw.text((W // 2, 1272), f"{category.upper()}  •  LOOK {pid}", fill=(140, 98, 57), font=f_cat, anchor="mm")
-        wrapped = textwrap.wrap(short_title, width=32)[:2]
-        y_c = 1322 if len(wrapped) == 2 else 1338
-        for line in wrapped:
-            draw.text((W // 2, y_c), line, fill=(28, 23, 19), font=f_title, anchor="mm")
-            y_c += 44
-
-        draw.rounded_rectangle([W // 2 - 155, 1412, W // 2 + 155, 1456], radius=22, fill=(28, 23, 19))
-        draw.text((W // 2, 1434), "SHOP THE LOOKBOOK →", fill=(250, 247, 242), font=f_cta, anchor="mm")
-        canvas.save(out_path, "JPEG", quality=93)
-
-    elif mode == 1:
-        # Template 1: Pure Clean Organic Photo (highest Pinterest save rate)
-        canvas = ImageOps.fit(base, (W, H), method=Image.Resampling.LANCZOS)
-        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        odraw = ImageDraw.Draw(overlay)
-
-        f_small = load_font(17, serif=False)
-        odraw.rounded_rectangle([W - 285, 34, W - 34, 76], radius=21, fill=(24, 20, 17, 135))
-        odraw.text((W - 160, 55), f"STUDIOAURA • {pid}", fill=(250, 247, 242, 240), font=f_small, anchor="mm")
-
-        final_img = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
-        final_img.save(out_path, "JPEG", quality=93)
-
-    else:
-        # Template 2: Ultra-Slim Bottom Editorial Bar (keeps 82% of photo clear)
-        canvas = ImageOps.fit(base, (W, H), method=Image.Resampling.LANCZOS)
-        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        odraw = ImageDraw.Draw(overlay)
-
-        start_y = int(H * 0.78)
-        for y in range(start_y, H):
-            ratio = max(0.0, (y - start_y) / max(H - start_y, 1))
-            alpha = int(218 * (ratio ** 0.9))
-            odraw.line([(0, y), (W, y)], fill=(20, 16, 13, alpha))
-
-        f_cat = load_font(20, serif=False)
-        f_title = load_font(40, serif=True)
-        f_sub = load_font(18, serif=False)
-
-        odraw.text((W // 2, int(H * 0.845)), f"{category.upper()}  •  ARENA STUDIOAURA", fill=(228, 198, 164, 255), font=f_cat, anchor="mm")
-        wrapped = textwrap.wrap(short_title, width=28)[:2]
-        y_c = int(H * 0.892)
-        for line in wrapped:
-            odraw.text((W // 2, y_c), line, fill=(250, 247, 242, 255), font=f_title, anchor="mm")
-            y_c += 48
-        odraw.text((W // 2, H - 42), f"TAP TO SHOP LOOK {pid}", fill=(235, 224, 212, 235), font=f_sub, anchor="mm")
-
-        final_img = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
-        final_img.save(out_path, "JPEG", quality=93)
+    final_img = draw_soft_handwritten_block(
+        canvas,
+        zone_box=zone_box,
+        align=align,
+        is_bright_bg=is_bright,
+        kicker=kicker,
+        script_lines=wrapped,
+        sub_line=sub_line,
+        script_role=script_role,
+        scale_factor=1.0,
+    )
+    final_img.save(out_path, "JPEG", quality=94)
+    print(f"  -> Empty-space zone chosen: {zone_name} (bright={is_bright}, size={canvas.size})")
 
 
 def render_single_image_luxury_video(image_path: str, category: str, title: str, pid: str, out_mp4: str):
     W, H = 1080, 1920
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     base = Image.open(image_path).convert("RGB")
-    fitted = ImageOps.fit(base, (W, H), method=Image.Resampling.LANCZOS)
+    fitted = fit_video_no_head_shoe_crop(base, W, H)
 
+    zone_name, zone_box, align, is_bright = find_empty_side_zone(fitted)
     short_title = title.split("|")[0].strip() if "|" in title else title
-    quote_kicker, quote_line = LUXURY_VIDEO_QUOTES.get(
-        category,
-        ("QUIET LUXURY EDIT", "Timeless silhouettes curated for effortless everyday elegance."),
+    wrapped_title = textwrap.wrap(short_title, width=13)[:2]
+    q_title, q_body = LUXURY_VIDEO_QUOTES.get(
+        category, ("Quiet Luxury", "Timeless silhouettes for everyday elegance.")
     )
-
-    f_micro = load_font(22, serif=False)
-    f_kicker = load_font(24, serif=False)
-    f_serif_lg = load_font(54, serif=True)
-    f_serif_md = load_font(40, serif=True)
-    f_body = load_font(28, serif=False)
-    f_cta = load_font(24, serif=False)
-
-    def make_stage(stage_num: int, out_jpg: str):
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(ov)
-
-        for y in range(0, 190):
-            alpha = int(125 * (1 - y / 190))
-            d.line([(0, y), (W, y)], fill=(18, 14, 11, alpha))
-
-        if stage_num == 1:
-            start_y = int(H * 0.80)
-            for y in range(start_y, H):
-                ratio = max(0.0, (y - start_y) / max(H - start_y, 1))
-                alpha = int(175 * ratio)
-                d.line([(0, y), (W, y)], fill=(18, 14, 11, alpha))
-            d.text((W // 2, H - 155), f"CAPSULE LOOK {pid}", fill=(228, 198, 164, 255), font=f_kicker, anchor="mm")
-            d.text((W // 2, H - 102), category, fill=(250, 247, 242, 255), font=f_serif_md, anchor="mm")
-
-        elif stage_num == 2:
-            start_y = int(H * 0.56)
-            for y in range(start_y, H):
-                ratio = max(0.0, (y - start_y) / max(H - start_y, 1))
-                alpha = int(215 * (ratio ** 0.9))
-                d.line([(0, y), (W, y)], fill=(18, 14, 11, alpha))
-
-            card_box = [76, 1280, W - 76, 1740]
-            d.rounded_rectangle(card_box, radius=28, fill=(24, 19, 16, 188), outline=(228, 198, 164, 165), width=2)
-            d.text((W // 2, 1345), quote_kicker, fill=(228, 198, 164, 255), font=f_kicker, anchor="mm")
-            d.line([(W // 2 - 60, 1378), (W // 2 + 60, 1378)], fill=(228, 198, 164, 170), width=2)
-
-            wrapped_title = textwrap.wrap(short_title, width=22)[:2]
-            yc = 1442
-            for ln in wrapped_title:
-                d.text((W // 2, yc), ln, fill=(250, 247, 242, 255), font=f_serif_lg, anchor="mm")
-                yc += 64
-
-            wrapped_q = textwrap.wrap(quote_line, width=36)[:2]
-            yq = 1605
-            for ln in wrapped_q:
-                d.text((W // 2, yq), ln, fill=(228, 220, 212, 235), font=f_body, anchor="mm")
-                yq += 40
-
-        else:
-            start_y = int(H * 0.54)
-            for y in range(start_y, H):
-                ratio = max(0.0, (y - start_y) / max(H - start_y, 1))
-                alpha = int(230 * (ratio ** 0.85))
-                d.line([(0, y), (W, y)], fill=(18, 14, 11, alpha))
-
-            d.text((W // 2, 1340), f"{category.upper()}  •  LOOK {pid}", fill=(228, 198, 164, 255), font=f_kicker, anchor="mm")
-            wrapped_title = textwrap.wrap(short_title, width=22)[:2]
-            yc = 1418
-            for ln in wrapped_title:
-                d.text((W // 2, yc), ln, fill=(250, 247, 242, 255), font=f_serif_lg, anchor="mm")
-                yc += 66
-
-            d.text((W // 2, 1575), "Curated India & Global Links Available", fill=(225, 215, 205, 235), font=f_body, anchor="mm")
-            d.rounded_rectangle([W // 2 - 260, 1642, W // 2 + 260, 1718], radius=38, fill=(250, 247, 242, 248))
-            d.text((W // 2, 1680), f"TAP LINK TO SHOP LOOK {pid} →", fill=(24, 19, 16, 255), font=f_cta, anchor="mm")
-            d.text((W // 2, 1775), "SAVE THIS PIN FOR STYLING INSPO", fill=(228, 198, 164, 220), font=f_micro, anchor="mm")
-
-        # Draw luxury top brand & crisp outer hairline border on top
-        d.text((W // 2, 74), "ARENA. STUDIOAURA", fill=(250, 247, 242, 240), font=f_micro, anchor="mm")
-        d.line([(W // 2 - 90, 102), (W // 2 + 90, 102)], fill=(224, 193, 160, 180), width=2)
-        d.rectangle([38, 38, W - 38, H - 38], outline=(250, 247, 242, 85), width=2)
-
-        out_img = Image.alpha_composite(fitted.convert("RGBA"), ov).convert("RGB")
-        out_img.save(out_jpg, "JPEG", quality=94)
 
     f1 = f"{out_mp4}_s1.jpg"
     f2 = f"{out_mp4}_s2.jpg"
     f3 = f"{out_mp4}_s3.jpg"
-    make_stage(1, f1)
-    make_stage(2, f2)
-    make_stage(3, f3)
+
+    s1 = draw_soft_handwritten_block(
+        fitted,
+        zone_box=zone_box,
+        align=align,
+        is_bright_bg=is_bright,
+        kicker=f"✦  Capsule Look {pid}",
+        script_lines=["Arena.", "StudioAura"],
+        sub_line=category,
+        script_role="script",
+        scale_factor=1.06,
+    )
+    s1.save(f1, "JPEG", quality=94)
+
+    s2 = draw_soft_handwritten_block(
+        fitted,
+        zone_box=zone_box,
+        align=align,
+        is_bright_bg=is_bright,
+        kicker="✦  Style Note",
+        script_lines=textwrap.wrap(q_title, width=13)[:2],
+        sub_line=q_body,
+        script_role="script_alt",
+        scale_factor=1.05,
+    )
+    s2.save(f2, "JPEG", quality=94)
+
+    s3 = draw_soft_handwritten_block(
+        fitted,
+        zone_box=zone_box,
+        align=align,
+        is_bright_bg=is_bright,
+        kicker=f"✦  Shop Look {pid}",
+        script_lines=wrapped_title,
+        sub_line="Tap link to shop  →",
+        script_role="script",
+        scale_factor=1.06,
+    )
+    s3.save(f3, "JPEG", quality=94)
 
     d1, d2, d3 = 2.6, 3.4, 3.5
     tr = 0.6
@@ -481,7 +636,6 @@ def build_mode():
         dest_url = f"{SITE_BASE_URL}#{pid}"
         return pid, cat, board, title, desc, dest_url
 
-    # 1. Build 1 Fresh Image Pin per run (Rotating across 5 boards + 3 clean luxury templates)
     for idx in range(1, PINS_PER_RUN + 1):
         img_path = pick_next_round_robin(fresh_for_image, history.get("last_prefix", ""))
         if not img_path:
@@ -496,7 +650,7 @@ def build_mode():
 
         history["posted_images"].append(img_path)
         history["last_prefix"] = get_prefix(img_path)
-        history["template_index"] = (tpl_idx + 1) % 3
+        history["template_index"] = (tpl_idx + 1) % 2
         manifest.append({
             "queue_id": qid,
             "post_date": today_ist,
@@ -511,9 +665,8 @@ def build_mode():
             "local_file": rel_out,
             "source_photo": img_path,
         })
-        print(f"Generated fresh IMAGE_PIN (tpl {tpl_idx % 3}): {rel_out} -> Board: {board}")
+        print(f"Generated fresh IMAGE_PIN: {rel_out} -> Board: {board}")
 
-    # 2. Build/Send 1 Premium Video per DAY (Custom AI video first, else 1-Image Luxury Motion Poster)
     if ENABLE_AUTO_VIDEO and history.get("last_video_date", "") != today_ist:
         if fresh_custom_vids:
             cv = fresh_custom_vids[0]
