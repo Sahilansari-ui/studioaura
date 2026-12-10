@@ -426,7 +426,7 @@ def draw_soft_handwritten_block(
     return out.convert("RGB")
 
 
-def render_pin_image(image_path: str, category: str, title: str, pid: str, out_path: str, template_idx: int = 0):
+def render_pin_image(image_path: str, category: str, title: str, pid: str, out_path: str, template_idx: int = 0, price_tier: str = ""):
     base = Image.open(image_path).convert("RGB")
     canvas = resize_zero_crop(base, target_w=1000)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -435,24 +435,83 @@ def render_pin_image(image_path: str, category: str, title: str, pid: str, out_p
     short_title = title.split("|")[0].strip() if "|" in title else title
     wrapped = textwrap.wrap(short_title, width=13)[:2]
 
+    W, H = canvas.size
+    x1, y1, x2, y2 = zone_box
+    box_w = x2 - x1
+
     mode = template_idx % 2
     script_role = "script" if mode == 0 else "script_alt"
-    kicker = f"✦  Look {pid}" if mode == 0 else f"StudioAura  •  {pid}"
-    sub_line = "arena. studioaura  —  shop look" if mode == 0 else f"{category}  •  tap to shop"
+    kicker = f"✦  CURATED EDIT  •  {pid}" if mode == 0 else f"✦  VERIFIED FIND  •  {pid}"
+    spec_text = f"Quiet Luxury  •  {price_tier}" if price_tier else "Curated Capsule  •  IN & US Links"
+    cta_text = f"SHOP LOOK {pid}  →"
 
-    final_img = draw_soft_handwritten_block(
-        canvas,
-        zone_box=zone_box,
-        align=align,
-        is_bright_bg=is_bright,
-        kicker=kicker,
-        script_lines=wrapped,
-        sub_line=sub_line,
-        script_role=script_role,
-        scale_factor=1.0,
-    )
-    final_img.save(out_path, "JPEG", quality=94)
-    print(f"  -> Empty-space zone chosen: {zone_name} (bright={is_bright}, size={canvas.size})")
+    f_kicker = load_font(15, role="sans")
+    f_spec = load_font(15, role="sans")
+    f_cta = load_font(15, role="sans")
+
+    probe_draw = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    script_size = 64
+    f_script = load_font(script_size, role=script_role)
+    while script_size > 34:
+        f_script = load_font(script_size, role=script_role)
+        max_w = max((probe_draw.textbbox((0, 0), ln, font=f_script)[2] for ln in wrapped), default=0)
+        if max_w <= box_w - 8:
+            break
+        script_size -= 3
+
+    if is_bright:
+        main_col, accent_col, spec_col = (24, 19, 16, 255), (132, 88, 46, 250), (52, 42, 35, 240)
+        glow_col, shadow_col = (255, 252, 246, 150), (255, 252, 246, 165)
+        pill_bg, pill_txt = (24, 19, 16, 232), (252, 248, 242, 255)
+    else:
+        main_col, accent_col, spec_col = (252, 248, 242, 255), (240, 214, 174, 255), (242, 235, 226, 245)
+        glow_col, shadow_col = (14, 10, 8, 125), (12, 8, 6, 185)
+        pill_bg, pill_txt = (252, 248, 242, 236), (24, 19, 16, 255)
+
+    glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow_layer).ellipse([x1 - 24, y1 - 20, x2 + 24, y2 + 24], fill=glow_col)
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(48))
+
+    txt_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sh_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    tdraw, sdraw = ImageDraw.Draw(txt_layer), ImageDraw.Draw(sh_layer)
+
+    anchor = "lm" if align == "left" else "rm"
+    ax = x1 + 6 if align == "left" else x2 - 6
+    line_step = int(script_size * 0.94)
+    total_h = 26 + 34 + len(wrapped) * line_step + 34 + 46
+    y_curr = y1 + max(6, (y2 - y1 - total_h) // 2)
+
+    def put_text(x, y, text, font, fill):
+        sdraw.text((x + 2, y + 3), text, font=font, fill=shadow_col, anchor=anchor)
+        tdraw.text((x, y), text, font=font, fill=fill, anchor=anchor)
+
+    lw = 52
+    tdraw.line([(ax if align == "left" else ax - lw, y_curr), (ax + lw if align == "left" else ax, y_curr)], fill=accent_col, width=2)
+    y_curr += 20
+    put_text(ax, y_curr, kicker, f_kicker, accent_col)
+    y_curr += 40
+    for ln in wrapped:
+        put_text(ax, y_curr, ln, f_script, main_col)
+        y_curr += line_step
+    y_curr += 6
+    put_text(ax, y_curr, spec_text, f_spec, spec_col)
+    y_curr += 36
+
+    tb = probe_draw.textbbox((0, 0), cta_text, font=f_cta)
+    pill_w, pill_h = (tb[2] - tb[0]) + 34, 36
+    px1 = ax if align == "left" else ax - pill_w
+    tdraw.rounded_rectangle([px1, y_curr - pill_h // 2, px1 + pill_w, y_curr + pill_h // 2], radius=18, fill=pill_bg)
+    tdraw.text((px1 + pill_w // 2, y_curr), cta_text, font=f_cta, fill=pill_txt, anchor="mm")
+
+    wm_x, wm_anchor = (W - 32, "rm") if align == "left" else (32, "lm")
+    sdraw.text((wm_x + 1, 38), "ARENA. STUDIOAURA", font=f_kicker, fill=(14, 10, 8, 160), anchor=wm_anchor)
+    tdraw.text((wm_x, 36), "ARENA. STUDIOAURA", font=f_kicker, fill=(252, 248, 242, 225), anchor=wm_anchor)
+
+    sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(4))
+    out = Image.alpha_composite(Image.alpha_composite(Image.alpha_composite(canvas.convert("RGBA"), glow_layer), sh_layer), txt_layer)
+    out.convert("RGB").save(out_path, "JPEG", quality=94)
+    print(f"  -> High-Trust Editorial Pin saved ({zone_name}, size={canvas.size})")
 
 
 def render_single_image_luxury_video(image_path: str, category: str, title: str, pid: str, out_mp4: str):
