@@ -1,30 +1,16 @@
 [
   {
-    "queue_id": "2026-12-10-1028-IMG-01",
+    "queue_id": "2026-12-10-1146-IMG-01",
     "post_date": "2026-12-10",
     "pin_type": "IMAGE_PIN",
-    "product_id": "P21",
-    "category": "Minimal Everyday",
-    "title": "Capsule Wardrobe Hero | Crisp Organic Cotton Oversized Poplin Shirt",
-    "description": "Elevate your Minimal Everyday wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
-    "board": "Minimal Capsule Wardrobe",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P21",
-    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-10/2026-12-10-1028-IMG-01.jpg",
-    "local_file": "generated/2026-12-10/2026-12-10-1028-IMG-01.jpg",
-    "source_photo": "assets/arena/minimal_01_full.jpg"
-  },
-  {
-    "queue_id": "2026-12-10-VID-01",
-    "post_date": "2026-12-10",
-    "pin_type": "VIDEO_PIN",
-    "product_id": "P01",
+    "product_id": "P03",
     "category": "Quiet Luxury Office",
-    "title": "Old Money Office Uniform | Tailored Wool Double-Breasted Cream Blazer",
+    "title": "Effortless Power Dressing | High-Waist Pleated Wide-Leg Tailored Trousers",
     "description": "Elevate your Quiet Luxury Office wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
     "board": "Quiet Luxury Office Outfits",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P01",
-    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-10/2026-12-10-VID-01.mp4",
-    "local_file": "generated/2026-12-10/2026-12-10-VID-01.mp4",
-    "source_photo": "assets/arena/office_01_full.jpg"
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P03",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-10/2026-12-10-1146-IMG-01.jpg",
+    "local_file": "generated/2026-12-10/2026-12-10-1146-IMG-01.jpg",
+    "source_photo": "assets/arena/office_02_mid.jpg"
   }
 ]
