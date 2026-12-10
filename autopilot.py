@@ -721,6 +721,8 @@ def build_mode():
             "board": board,
             "destination_url": dest_url,
             "media_url": (REPO_RAW_BASE + rel_out) if REPO_RAW_BASE else rel_out,
+            "fb_caption": f"Rate this {cat} look from 1 to 10 ✨\n\n{title}\n\nExact India & Global shopping links are pinned in the first comment below 👇\n\n#QuietLuxury #OldMoneyStyle #ModestFashion #CapsuleWardrobe #ArenaStudioAura",
+            "fb_comment": f"🛍️ Shop Look {pid} (India & US Verified Links): {dest_url}",
             "local_file": rel_out,
             "source_photo": img_path,
         })
