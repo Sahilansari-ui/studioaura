@@ -13,7 +13,8 @@
     "assets/arena/office_02_mid.jpg",
     "assets/arena/evening_03_closeup.jpg",
     "assets/arena/luxury_02_mid.jpg",
-    "assets/arena/minimal_02_mid.jpg"
+    "assets/arena/minimal_02_mid.jpg",
+    "assets/arena/office_03_closeup.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -24,7 +25,7 @@
     "assets/arena/office_02_mid.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "minimal",
+  "last_prefix": "office",
   "last_video_date": "2026-12-11",
-  "template_index": 0
+  "template_index": 1
 }
