@@ -1,18 +1,32 @@
 [
   {
-    "queue_id": "2026-12-11-1232-IMG-01",
-    "post_date": "2026-12-11",
+    "queue_id": "2026-12-12-0519-IMG-01",
+    "post_date": "2026-12-12",
     "pin_type": "IMAGE_PIN",
-    "product_id": "P04",
-    "category": "Quiet Luxury Office",
-    "title": "Soft Luxury Workwear Staple | 100% Cashmere Mock-Neck Knit Sweater",
-    "description": "Elevate your Quiet Luxury Office wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
-    "board": "Quiet Luxury Office Outfits",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P04",
-    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-11/2026-12-11-1232-IMG-01.jpg",
-    "fb_caption": "Rate this Quiet Luxury Office look from 1 to 10 ✨\n\nSoft Luxury Workwear Staple | 100% Cashmere Mock-Neck Knit Sweater\n\nExact India & Global shopping links are pinned in the first comment below 👇\n\n#QuietLuxury #OldMoneyStyle #ModestFashion #CapsuleWardrobe #ArenaStudioAura",
-    "fb_comment": "🛍️ Shop Look P04 (India & US Verified Links): https://sahilansari-ui.github.io/studioaura/#P04",
-    "local_file": "generated/2026-12-11/2026-12-11-1232-IMG-01.jpg",
-    "source_photo": "assets/arena/office_03_closeup.jpg"
+    "product_id": "P08",
+    "category": "Evening & Date Chic",
+    "title": "Romantic Evening Elegance | Burgundy Mulberry Silk Slip Midi Dress",
+    "description": "Elevate your Evening & Date Chic wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
+    "board": "Modest Evening & Date Looks",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P08",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-12/2026-12-12-0519-IMG-01.jpg",
+    "fb_caption": "Rate this Evening & Date Chic look from 1 to 10 ✨\n\nRomantic Evening Elegance | Burgundy Mulberry Silk Slip Midi Dress\n\nExact India & Global shopping links are pinned in the first comment below 👇\n\n#QuietLuxury #OldMoneyStyle #ModestFashion #CapsuleWardrobe #ArenaStudioAura",
+    "fb_comment": "🛍️ Shop Look P08 (India & US Verified Links): https://sahilansari-ui.github.io/studioaura/#P08",
+    "local_file": "generated/2026-12-12/2026-12-12-0519-IMG-01.jpg",
+    "source_photo": "assets/arena/evening_04_seated.jpg"
+  },
+  {
+    "queue_id": "2026-12-12-VID-01",
+    "post_date": "2026-12-12",
+    "pin_type": "VIDEO_PIN",
+    "product_id": "P15",
+    "category": "Clean Athleisure",
+    "title": "Aesthetic Gym Essential | Luxury Insulated Matte Wellness Tumbler",
+    "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
+    "board": "Elevated Athleisure & Gym Chic",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P15",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-12/2026-12-12-VID-01.mp4",
+    "local_file": "generated/2026-12-12/2026-12-12-VID-01.mp4",
+    "source_photo": "assets/arena/athleisure_04_seated.jpg"
   }
 ]
