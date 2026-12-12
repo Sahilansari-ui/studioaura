@@ -15,7 +15,8 @@
     "assets/arena/luxury_02_mid.jpg",
     "assets/arena/minimal_02_mid.jpg",
     "assets/arena/office_03_closeup.jpg",
-    "assets/arena/evening_04_seated.jpg"
+    "assets/arena/evening_04_seated.jpg",
+    "assets/arena/luxury_03_closeup.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -27,7 +28,7 @@
     "assets/arena/athleisure_04_seated.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "evening",
+  "last_prefix": "luxury",
   "last_video_date": "2026-12-12",
-  "template_index": 0
+  "template_index": 1
 }
