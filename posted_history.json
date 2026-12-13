@@ -18,7 +18,8 @@
     "assets/arena/evening_04_seated.jpg",
     "assets/arena/luxury_03_closeup.jpg",
     "assets/arena/minimal_03_closeup.jpg",
-    "assets/arena/office_04_seated.jpg"
+    "assets/arena/office_04_seated.jpg",
+    "assets/arena/evening_05_clutch.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -28,10 +29,11 @@
     "assets/arena/office_01_full.jpg",
     "assets/arena/office_02_mid.jpg",
     "assets/arena/athleisure_04_seated.jpg",
-    "assets/arena/office_03_closeup.jpg"
+    "assets/arena/office_03_closeup.jpg",
+    "assets/arena/athleisure_05_trainers.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "office",
-  "last_video_date": "2026-12-13",
-  "template_index": 1
+  "last_prefix": "evening",
+  "last_video_date": "2026-12-14",
+  "template_index": 0
 }

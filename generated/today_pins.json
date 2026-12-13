@@ -1,18 +1,32 @@
 [
   {
-    "queue_id": "2026-12-13-1103-IMG-01",
-    "post_date": "2026-12-13",
+    "queue_id": "2026-12-14-0334-IMG-01",
+    "post_date": "2026-12-14",
     "pin_type": "IMAGE_PIN",
-    "product_id": "P02",
-    "category": "Quiet Luxury Office",
-    "title": "Timeless Camel Trench Edit | Classic Belted Camel Trench Coat",
-    "description": "Elevate your Quiet Luxury Office wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
-    "board": "Quiet Luxury Office Outfits",
-    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P02",
-    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-13/2026-12-13-1103-IMG-01.jpg",
-    "fb_caption": "Rate this Quiet Luxury Office look from 1 to 10 ✨\n\nTimeless Camel Trench Edit | Classic Belted Camel Trench Coat\n\nExact India & Global shopping links are pinned in the first comment below 👇\n\n#QuietLuxury #OldMoneyStyle #ModestFashion #CapsuleWardrobe #ArenaStudioAura",
-    "fb_comment": "🛍️ Shop Look P02 (India & US Verified Links): https://sahilansari-ui.github.io/studioaura/#P02",
-    "local_file": "generated/2026-12-13/2026-12-13-1103-IMG-01.jpg",
-    "source_photo": "assets/arena/office_04_seated.jpg"
+    "product_id": "P10",
+    "category": "Evening & Date Chic",
+    "title": "Finishing Touch for Dinner | Minimalist Gold-Clasp Satin Evening Clutch",
+    "description": "Elevate your Evening & Date Chic wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
+    "board": "Modest Evening & Date Looks",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P10",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-14/2026-12-14-0334-IMG-01.jpg",
+    "fb_caption": "Rate this Evening & Date Chic look from 1 to 10 ✨\n\nFinishing Touch for Dinner | Minimalist Gold-Clasp Satin Evening Clutch\n\nExact India & Global shopping links are pinned in the first comment below 👇\n\n#QuietLuxury #OldMoneyStyle #ModestFashion #CapsuleWardrobe #ArenaStudioAura",
+    "fb_comment": "🛍️ Shop Look P10 (India & US Verified Links): https://sahilansari-ui.github.io/studioaura/#P10",
+    "local_file": "generated/2026-12-14/2026-12-14-0334-IMG-01.jpg",
+    "source_photo": "assets/arena/evening_05_clutch.jpg"
+  },
+  {
+    "queue_id": "2026-12-14-VID-01",
+    "post_date": "2026-12-14",
+    "pin_type": "VIDEO_PIN",
+    "product_id": "P14",
+    "category": "Clean Athleisure",
+    "title": "Everyday Sleek Sneakers | Minimalist Off-White Leather Lifestyle Trainers",
+    "description": "Elevate your Clean Athleisure wardrobe with this curated StudioAura look. Tap the link to shop exact & similar pieces (India & Global links available). AI-assisted fashion lookbook | Affiliate links included. #QuietLuxury #OldMoneyAesthetic #ModestFashion #StudioAura #CapsuleWardrobe",
+    "board": "Elevated Athleisure & Gym Chic",
+    "destination_url": "https://sahilansari-ui.github.io/studioaura/#P14",
+    "media_url": "https://raw.githubusercontent.com/Sahilansari-ui/studioaura/main/generated/2026-12-14/2026-12-14-VID-01.mp4",
+    "local_file": "generated/2026-12-14/2026-12-14-VID-01.mp4",
+    "source_photo": "assets/arena/athleisure_05_trainers.jpg"
   }
 ]
