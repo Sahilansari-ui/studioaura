@@ -20,7 +20,8 @@
     "assets/arena/minimal_03_closeup.jpg",
     "assets/arena/office_04_seated.jpg",
     "assets/arena/evening_05_clutch.jpg",
-    "assets/arena/luxury_04_seated.jpg"
+    "assets/arena/luxury_04_seated.jpg",
+    "assets/arena/minimal_04_seated.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -34,7 +35,13 @@
     "assets/arena/athleisure_05_trainers.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "luxury",
+  "last_prefix": "minimal",
   "last_video_date": "2026-12-14",
-  "template_index": 1
+  "template_index": 2,
+  "posted_image_dates": {
+    "assets/arena/minimal_04_seated.jpg": "2026-12-14"
+  },
+  "posted_product_dates": {
+    "P22": "2026-12-14"
+  }
 }
