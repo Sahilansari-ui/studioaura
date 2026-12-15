@@ -22,7 +22,8 @@
     "assets/arena/evening_05_clutch.jpg",
     "assets/arena/luxury_04_seated.jpg",
     "assets/arena/minimal_04_seated.jpg",
-    "assets/arena/office_05_loafers.jpg"
+    "assets/arena/office_05_loafers.jpg",
+    "assets/arena/luxury_05_watch.jpg"
   ],
   "posted_videos": [
     "assets/arena/athleisure_01_full.jpg",
@@ -37,15 +38,17 @@
     "assets/arena/evening_02_mid.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "office",
+  "last_prefix": "luxury",
   "last_video_date": "2026-12-15",
-  "template_index": 0,
+  "template_index": 1,
   "posted_image_dates": {
     "assets/arena/minimal_04_seated.jpg": "2026-12-14",
-    "assets/arena/office_05_loafers.jpg": "2026-12-15"
+    "assets/arena/office_05_loafers.jpg": "2026-12-15",
+    "assets/arena/luxury_05_watch.jpg": "2026-12-15"
   },
   "posted_product_dates": {
     "P22": "2026-12-14",
-    "P05": "2026-12-15"
+    "P05": "2026-12-15",
+    "P20": "2026-12-15"
   }
 }
