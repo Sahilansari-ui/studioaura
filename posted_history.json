@@ -43,12 +43,13 @@
     "assets/arena/luxury_02_mid.jpg",
     "assets/arena/evening_03_closeup.jpg",
     "assets/arena/luxury_03_closeup.jpg",
-    "assets/arena/luxury_04_seated.jpg"
+    "assets/arena/luxury_04_seated.jpg",
+    "assets/arena/evening_04_seated.jpg"
   ],
   "posted_custom_videos": [],
-  "last_prefix": "luxury",
-  "last_video_date": "2026-12-22",
-  "template_index": 1,
+  "last_prefix": "minimal",
+  "last_video_date": "2026-12-23",
+  "template_index": 2,
   "posted_image_dates": {
     "assets/arena/minimal_04_seated.jpg": "2026-12-14",
     "assets/arena/office_05_loafers.jpg": "2026-12-15",
@@ -67,7 +68,8 @@
     "assets/arena/office_03_closeup.jpg": "2026-12-20",
     "assets/arena/evening_03_closeup.jpg": "2026-12-21",
     "assets/arena/athleisure_03_closeup.jpg": "2026-12-22",
-    "assets/arena/luxury_03_closeup.jpg": "2026-12-22"
+    "assets/arena/luxury_03_closeup.jpg": "2026-12-22",
+    "assets/arena/minimal_03_closeup.jpg": "2026-12-23"
   },
   "posted_product_dates": {
     "P22": "2026-12-14",
@@ -87,6 +89,7 @@
     "P04": "2026-12-20",
     "P09": "2026-12-21",
     "P13": "2026-12-22",
-    "P18": "2026-12-22"
+    "P18": "2026-12-22",
+    "P24": "2026-12-23"
   }
 }
